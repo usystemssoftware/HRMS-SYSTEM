@@ -541,8 +541,24 @@ const Attendance = () => {
     next,
     prev,
     canNext,
-    canPrev
+    canPrev,
+    page,
+    totalPages,
+    goToPage
   } = useClientPagination(filteredRows);
+
+  const pager = {
+    page,
+    totalPages,
+    goToPage,
+    next,
+    prev,
+    canNext,
+    canPrev,
+    startIndex,
+    endIndex,
+    totalItems
+  };
 
   const summary = useMemo(() => {
     // robust mapping (old + new)

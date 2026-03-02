@@ -22,16 +22,8 @@ import {
   FaShieldAlt,
 } from "react-icons/fa";
 
-const SERVER_URL =
-  process.env.REACT_APP_SERVER_URL ||
-  process.env.REACT_APP_BACKEND_URL ||
-  "http://localhost:5000";
+import { getAssetUrl } from "../../utils/assetUrl";
 
-const getMediaUrl = (path) => {
-  if (!path) return null;
-  const clean = String(path).replace(/\\/g, "/").replace(/^\/+/, "");
-  return `${SERVER_URL.replace(/\/+$/, "")}/${clean}`;
-};
 
 const TIMEZONE_OPTIONS = [
   "Asia/Kolkata",
@@ -370,7 +362,7 @@ const CompanyDashboard = () => {
             <div className="logoBox">
               <div className="logo">
                 {logoPreview || company?.logo ? (
-                  <img src={logoPreview || getMediaUrl(company.logo)} alt="Company logo" />
+                  <img src={logoPreview || getAssetUrl(company.logo)} alt="Company logo" />
                 ) : (
                   <div className="initials">{getInitials(company?.name)}</div>
                 )}
@@ -687,8 +679,8 @@ const CompanyDashboard = () => {
                 employees.slice(0, 8).map((emp) => (
                   <div className="row" key={emp._id}>
                     <img
-                      src={getMediaUrl(emp.profileImage) || "https://via.placeholder.com/40"}
-                      onError={(e) => (e.target.src = "https://via.placeholder.com/40")}
+                      src={getAssetUrl(emp.profileImage) || `https://ui-avatars.com/api/?name=${encodeURIComponent(emp.name)}&background=random`}
+                      onError={(e) => (e.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(emp.name)}&background=random`)}
                       className="img"
                       alt="emp"
                     />
